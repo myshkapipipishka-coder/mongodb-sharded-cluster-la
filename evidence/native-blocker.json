@@ -1,0 +1,66 @@
+{
+  "status": "FAIL",
+  "scope": "Native startup only; no successful replica set, sharding, insert, or election",
+  "backend": "native",
+  "mongodb_version": "7.0.50",
+  "mongosh_version": "2.14.4",
+  "started_at": "2026-12-24T21:51:25.931416+00:00",
+  "finished_at": "2026-12-24T21:53:28.919673+00:00",
+  "replica_sets_initialized": 0,
+  "failovers_performed": 0,
+  "startup_error": "std::exception in initAndListen, terminating",
+  "error_by_node": {
+    "c3": [
+      "open: Operation not permitted"
+    ],
+    "b3": [
+      "open: Operation not permitted"
+    ],
+    "cfg0": [
+      "open: Operation not permitted"
+    ],
+    "b2": [
+      "open: Operation not permitted"
+    ],
+    "b0": [
+      "open: Operation not permitted"
+    ],
+    "cfg1": [
+      "open: Operation not permitted"
+    ],
+    "a0": [
+      "open: Operation not permitted"
+    ],
+    "c1": [
+      "open: Operation not permitted"
+    ],
+    "a2": [
+      "open: Operation not permitted"
+    ],
+    "a1": [
+      "open: Operation not permitted"
+    ],
+    "c0": [
+      "open: Operation not permitted"
+    ],
+    "cfg2": [
+      "open: Operation not permitted"
+    ],
+    "b1": [
+      "open: Operation not permitted"
+    ],
+    "a3": [
+      "open: Operation not permitted"
+    ],
+    "c2": [
+      "open: Operation not permitted"
+    ]
+  },
+  "exit_code": 100,
+  "cleanup": {
+    "performed": true,
+    "kept": false,
+    "own_processes_stopped": 15
+  },
+  "note": "Summary extracted from actual local MongoDB startup logs. No private environment hostnames, file paths or account data included."
+}
