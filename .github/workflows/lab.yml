@@ -1,0 +1,35 @@
+name: MongoDB sharded cluster laboratory
+# Standard runner for the explicitly authorized public teaching repository.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "compose.yaml"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/lab.yml"
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Static topology and unit tests
+        run: |
+          python3 scripts/generate_compose.py --check
+          python3 -m unittest discover -s tests -v
+      - name: Real cluster, sharding, election and recovery
+        run: |
+          python3 scripts/lab.py --backend docker --project "mongo-lab-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --evidence evidence/ci
+      - name: Save actual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mongodb-lab-evidence
+          path: evidence/ci/
+          retention-days: 7
+          if-no-files-found: warn
