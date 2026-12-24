@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.runtime/
+evidence/*
+!evidence/verification.md
+!evidence/native-blocker.json
+.env
